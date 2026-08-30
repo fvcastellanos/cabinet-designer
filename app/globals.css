@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 :root {
   --background: #ffffff;
@@ -17,10 +17,41 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+} */
+
+:root {
+  --bs-bg-body: #151515; /* Fondo principal */
+  --bs-bg-body-light: #2d2d2d; /* Fondo de secciones ligeras */
+  --bs-text-body: #e0e0e0; /* Texto claro */  
+
+  /* Navi blue */
+  /* --background: #0f172a;
+  --ui-elements: #1e293b;
+  --text-body: #f1f5f9;
+  --accents: #38bdf8; */
+
+  /* Professional */
+  --background: #181818;
+  --ui-elements: #2d2d2d;
+  --text-body: #e5e5e5;
+  --accents: #f59e0b;
+
+  /* Gris Carbon */
+  --background: #121212;
+  --ui-elements: #1e1e1e;
+  --text-body: #e0e0e0;
+  --accents: #7c7c7c;
+
 }
 
 body {
+  /* background: var(--bs-bg-body);
+  color: var(--bs-text-body); */
   background: var(--background);
-  color: var(--foreground);
+  color: var(--text-body);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.rounded-navbar {
+  border-radius: 5px; /* Elige tu valor aquí */
 }
