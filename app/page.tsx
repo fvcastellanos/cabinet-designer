@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { Col, Container, Row } from 'react-bootstrap';
+import BoardInspector from "@/components/ui/BoardInspector";
 
 // Carga dinámica del componente 3D, desactivando SSR
 const ThreeScene = dynamic(() => import('@/components/ThreeScene'), {
@@ -26,14 +27,25 @@ export default function Home() {
           <Col md={2}>
             <DesignTools />
           </Col>
-          <Col md={9}>
-              <div className='d-flex flex-column' style={{ height: 'calc(100vh - 70px)' }}>
-                <ThreeScene />
-              </div>              
-            {/* <div className='viewport' style={{flex: 1, position: 'relative'}}>
-            </div> */}
+          <Col md={8}>
+            <Container fluid={true}>
+              <Row justify="center">
+                <Col xs={12}>
+                  <div className='d-flex flex-column' style={{ height: 'calc(100vh - 50px)' }}>
+                    <ThreeScene />
+                  </div>
+                </Col>
+              </Row>
+            </Container>
           </Col>
-          <Col md={1}>
+          <Col md={2}>
+            <Container fluid={true} >
+              <Row>
+                <Col>
+                  <BoardInspector />
+                </Col>
+              </Row>
+            </Container>
           </Col>
         </Row>
       </Container>

@@ -1,8 +1,6 @@
 // components/ThreeScene.tsx
 'use client';
 
-import { useEffect } from 'react';
-import { useSceneStore } from '@/store/useSceneStore';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Grid } from '@react-three/drei';
 import WoodBoard from "./3d-scenes/WoodBoard";
@@ -11,18 +9,7 @@ import {useBoardStore} from "../store/useBoardStore";
 
 export default function ThreeScene() {
 
-  const { objects, sceneColor } = useSceneStore();
   const { boards } = useBoardStore();
-
-  useEffect(() => {
-    // Sincronizar sceneColor del canvas
-    const canvas = document.getElementById('three-canvas');
-    // canvas.style.backgroundColor = sceneColor;
-  }, [sceneColor]);
-
-    useEffect(() => {
-        console.log('board added');
-    }, [boards]);
 
   return (
     <Canvas camera={{ position: [5, 5, 5] }}>
@@ -45,6 +32,7 @@ export default function ThreeScene() {
             boards.map(board => (
                 <WoodBoard
                     key={board.id}
+                    id={board.id}
                     position={board.position}
                     dimensions={board.dimensions}
                     color={board.color}
